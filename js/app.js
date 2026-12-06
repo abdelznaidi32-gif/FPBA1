@@ -2,7 +2,7 @@
 // Pega aquí la URL y la clave pública (anon/publishable) de tu proyecto Supabase.
 // Nunca uses la clave service_role en el navegador.
 const SUPABASE_URL = "https://tkttgqxfowpzumvbmzyp.supabase.co";
-const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA";
+const SUPABASE_ANON_KEY = "sb_publishable_uBqrfqqXPjRatfjoVhyp3A_lPBzjrRH";
 
 let currentRoom = "General";
 let username = localStorage.getItem("fpba1_username") || "Invitado";
