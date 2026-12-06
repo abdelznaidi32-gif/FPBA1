@@ -1,7 +1,7 @@
 // FPBA1 — configuración
 // Pega aquí la URL y la clave pública (anon/publishable) de tu proyecto Supabase.
 // Nunca uses la clave service_role en el navegador.
-const SUPABASE_URL = "https://tkttgqxfowpzumvbmzyp.supabase.co";
+const SUPABASE_URL = "https://tkttqgxfowpzumvbmzyp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uBqrfqqXPjRatfjoVhyp3A_lPBzjrRH";
 
 let currentRoom = "General";
@@ -47,7 +47,7 @@ async function loadMessages() {
   showEmpty();
   if (!supabaseClient) return;
   const {data,error} = await supabaseClient.from("messages").select("*").eq("room",currentRoom).order("created_at",{ascending:true}).limit(100);
-  if (error) { statusEl.textContent = "No se pudo cargar"; console.error(error); return; }
+  if (error) { statusEl.textContent = "No se pudo cargar: " + error.message; console.error("Error al cargar mensajes:",error); return; }
   showEmpty();
   (data || []).forEach(addMessage);
 }
@@ -78,7 +78,7 @@ document.getElementById("messageForm").addEventListener("submit", async event =>
     return;
   }
   const {error} = await supabaseClient.from("messages").insert({room:currentRoom,username,content});
-  if (error) { alert("No se pudo enviar el mensaje. Revisa la configuración de Supabase."); console.error(error); return; }
+  if (error) { alert("Error de Supabase: " + error.message); console.error("Error al enviar mensaje:",error); return; }
   input.value = "";
 });
 document.getElementById("changeName").addEventListener("click",() => {
