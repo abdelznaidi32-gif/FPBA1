@@ -83,7 +83,8 @@ document.getElementById("messageForm").addEventListener("submit", async event =>
     statusEl.textContent = "Demostración local — conecta Supabase para chatear en vivo";
     return;
   }
-  const {error} = await supabaseClient.from("messages").insert({room:currentRoom,username,content});
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  const {error} = await supabaseClient.from("messages").insert({room:currentRoom,username,content,user_id:session?.user?.id || null});
   if (error) { alert("Error de Supabase: " + error.message); console.error("Error al enviar mensaje:",error); return; }
   input.value = "";
 });
