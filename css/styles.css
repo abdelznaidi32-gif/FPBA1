@@ -118,3 +118,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #a99bff;outline-offse
   .send-btn span{margin-left:3px}
   .attach{width:34px;height:34px;flex:none}
 }
+
+
+/* DJONI: asegurar que el campo de escritura sea visible */
+#djoniModal{z-index:60}
+#djoniModal .auth-dialog{width:min(600px,100%)}
+#djoniMessages{min-height:220px;background:#f7f5f2;color:#20243a;text-align:left}
+#djoniForm{display:flex;align-items:stretch;gap:8px;width:100%}
+#djoniForm #djoniInput{display:block;flex:1 1 0;width:1%;min-width:0;height:48px}
+#djoniForm .auth-primary{display:block;flex:0 0 auto;width:auto;margin:0;padding:0 22px}
+#djoniStatus{color:#a33;font-size:12px}
+@media(max-width:600px){
+  #djoniModal{padding:10px}
+  #djoniModal .auth-dialog{padding:25px 16px;width:100%}
+  #djoniMessages{height:45vh!important;min-height:180px}
+}
