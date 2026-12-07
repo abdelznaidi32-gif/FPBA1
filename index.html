@@ -32,7 +32,7 @@
       <form class="composer" id="messageForm"><button type="button" class="attach" title="Próximamente" aria-label="Adjuntar">＋</button><input id="messageInput" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje en #General..." required><button class="send-btn" type="submit">Enviar <span>➤</span></button></form>
       <footer class="footer-note">Sé amable · No compartas información personal · <span id="connectionStatus">Solo usuarios registrados</span></footer>
     </main>
-    <aside class="rightbar"><div class="right-heading">EN FPBA1</div><div class="feature-card"><div class="feature-icon">🤖</div><strong>DJONI</strong><p>Tu asistente de comunidad. La integración con IA estará disponible próximamente.</p><span class="coming">PRÓXIMAMENTE</span></div><div class="rules"><strong>Normas de la comunidad</strong><p>① Respeto ante todo.</p><p>② Nada de spam ni acoso.</p><p>③ Cuida tu privacidad.</p><p>④ Usa cada sala para su tema.</p></div><div class="right-bottom">Hecho para conversar <span>♥</span></div></aside>
+    <aside class="rightbar"><div class="right-heading">EN FPBA1</div><button class="feature-card" id="openDjoni" type="button" style="width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit"><div class="feature-icon">🤖</div><strong>DJONI</strong><p>Tu asistente de inteligencia artificial. Pulsa para hablar con él.</p><span class="coming">ABRIR CHAT</span></button><div class="rules"><strong>Normas de la comunidad</strong><p>① Respeto ante todo.</p><p>② Nada de spam ni acoso.</p><p>③ Cuida tu privacidad.</p><p>④ Usa cada sala para su tema.</p></div><div class="right-bottom">Hecho para conversar <span>♥</span></div></aside>
   </div>
 
 
@@ -78,5 +78,6 @@
     </section>
   </div>
   <script src="js/app.js?v=correcciones1"></script>
+<div id="djoniModal" class="auth-overlay" aria-hidden="true"><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="djoniTitle"><button class="auth-close" id="closeDjoni" type="button" aria-label="Cerrar">×</button><h2 id="djoniTitle">🤖 DJONI AI</h2><p>Pregúntame lo que quieras.</p><div id="djoniMessages" style="height:260px;overflow:auto;border:1px solid #64748b33;border-radius:12px;padding:12px;margin:12px 0"></div><form id="djoniForm" style="display:flex;gap:8px"><input id="djoniInput" required maxlength="2000" placeholder="Escribe a DJONI..." style="min-width:0;flex:1"><button class="auth-primary" type="submit">Enviar</button></form><div id="djoniStatus" role="status" style="margin-top:8px"></div></section></div>
 </body>
 </html>
