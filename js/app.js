@@ -122,13 +122,23 @@ document.getElementById("photoInput").addEventListener("change",e => {
   if(file.size > 1200000) { alert("Elige una foto de menos de 1,2 MB."); e.target.value=""; return; }
   const reader=new FileReader(); reader.onload=()=>{ profilePhoto=reader.result; renderProfilePreview(); }; reader.readAsDataURL(file);
 });
-document.getElementById("saveProfile").addEventListener("click",() => {
+document.getElementById("saveProfile").addEventListener("click",async () => {
   const next=profileNameInput.value.trim();
   if(!next) { alert("Escribe tu nombre para continuar."); profileNameInput.focus(); return; }
   username=next.slice(0,24); profileAvatar=chosenAvatar || "🙂"; profileStatus=profileStatusInput.value.trim().slice(0,60);
   localStorage.setItem("fpba1_username",username); localStorage.setItem("fpba1_avatar",profileAvatar);
   localStorage.setItem("fpba1_photo",profilePhoto); localStorage.setItem("fpba1_status",profileStatus);
-  localStorage.setItem("fpba1_profile_done","1"); updateNames(); closeProfile();
+  localStorage.setItem("fpba1_profile_done","1"); updateNames();
+  if (supabaseClient) {
+    const {data:{session}} = await supabaseClient.auth.getSession();
+    if (session && session.user) {
+      const {error} = await supabaseClient.from("profiles").upsert({
+        id: session.user.id, username, avatar: profileAvatar, status: profileStatus, updated_at: new Date().toISOString()
+      }, {onConflict:"id"});
+      if (error) { alert("No se pudo guardar el perfil en la nube: " + error.message); console.error(error); return; }
+    }
+  }
+  closeProfile();
 });
 document.getElementById("randomProfile").addEventListener("click",() => {
   const names=["Luna","Alex","Dani","Lucía","Leo","Noa","Sam","Mía"];
@@ -169,6 +179,34 @@ document.getElementById("openAuth").addEventListener("click",openAuth);
 document.getElementById("closeAuth").addEventListener("click",closeAuth);
 authModal.addEventListener("click",event => { if(event.target === authModal) closeAuth(); });
 
+async function loadCloudProfile(user) {
+  if (!user || !supabaseClient) return;
+  const {data,error} = await supabaseClient.from("profiles").select("username,avatar,status").eq("id",user.id).maybeSingle();
+  if (error) { console.error("No se pudo cargar el perfil:",error); return; }
+  if (data) {
+    username = data.username;
+    profileAvatar = data.avatar || "🙂";
+    profileStatus = data.status || "";
+    localStorage.setItem("fpba1_username",username);
+    localStorage.setItem("fpba1_avatar",profileAvatar);
+    localStorage.setItem("fpba1_status",profileStatus);
+    localStorage.setItem("fpba1_profile_done","1");
+    updateNames();
+  } else {
+    const savedName = (user.user_metadata && user.user_metadata.username) || username;
+    const initialName = (savedName && savedName !== "Invitado" ? savedName : "Usuario").slice(0,24);
+    const {error:insertError} = await supabaseClient.from("profiles").insert({
+      id:user.id, username:initialName, avatar:profileAvatar || "🙂", status:profileStatus || ""
+    });
+    if (insertError) console.error("No se pudo crear el perfil:",insertError);
+    else {
+      username = initialName;
+      localStorage.setItem("fpba1_username",username);
+      updateNames();
+    }
+  }
+}
+
 function showAuthState(session) {
   const loggedIn = !!(session && session.user);
   signOutButton.hidden = !loggedIn;
@@ -179,6 +217,7 @@ function showAuthState(session) {
   if (usernameLabel) usernameLabel.hidden = loggedIn;
   document.getElementById("openAuth").textContent = loggedIn ? "Mi cuenta / Salir" : "Entrar / Crear cuenta";
   if (loggedIn) {
+    loadCloudProfile(session.user);
     const savedName = session.user.user_metadata && session.user.user_metadata.username;
     if (savedName) {
       username = savedName;
