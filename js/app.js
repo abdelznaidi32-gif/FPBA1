@@ -183,7 +183,6 @@ document.getElementById("randomProfile").addEventListener("click",() => {
 document.getElementById("themeToggle").addEventListener("click",() => document.body.classList.toggle("light"));
 document.getElementById("privateRoom").addEventListener("click",() => alert("Las salas privadas con código estarán disponibles en una próxima versión."));
 updateNames();
-if (!localStorage.getItem("fpba1_profile_done")) openProfile();
 if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20) {
   supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   statusEl.textContent = "Conectado a Supabase";
