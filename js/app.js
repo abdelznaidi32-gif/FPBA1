@@ -218,12 +218,6 @@ function showAuthState(session) {
   document.getElementById("openAuth").textContent = loggedIn ? "Mi cuenta / Salir" : "Entrar / Crear cuenta";
   if (loggedIn) {
     loadCloudProfile(session.user);
-    const savedName = session.user.user_metadata && session.user.user_metadata.username;
-    if (savedName) {
-      username = savedName;
-      localStorage.setItem("fpba1_username",username);
-      updateNames();
-    }
     authMessage.textContent = "Sesión iniciada: " + session.user.email;
   } else {
     authMessage.textContent = "";
