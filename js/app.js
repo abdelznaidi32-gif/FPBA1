@@ -1,4 +1,4 @@
-// FPBA1 — chat con cuentas Supabase
+// clas IA — chat con cuentas Supabase
 const SUPABASE_URL = "https://tkttgqxfowpzumvbmzyp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uBqrfqqXPjRatfjoVhyp3A_lPBzjrRH";
 
@@ -52,7 +52,7 @@ function updateNames() {
       el.textContent = avatarValue;
     }
   });
-  $(".profile-mini small").textContent = currentProfile?.status || (currentUser ? "Cuenta FPBA1" : "Inicia sesión para participar");
+  $(".profile-mini small").textContent = currentProfile?.status || (currentUser ? "Cuenta clas IA" : "Inicia sesión para participar");
 }
 function setLoggedInUI(user) {
   const loggedIn = !!user;
