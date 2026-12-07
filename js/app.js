@@ -147,3 +147,89 @@ if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.
   statusEl.textContent = "Modo demostración — falta configurar Supabase";
   showEmpty();
 }
+
+// Cuenta FPBA1: registro e inicio de sesión con Supabase Auth
+const authModal = document.getElementById("authModal");
+const authMessage = document.getElementById("authMessage");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authUsername = document.getElementById("authUsername");
+const signOutButton = document.getElementById("signOutButton");
+
+function openAuth() {
+  authMessage.textContent = "";
+  authModal.classList.add("open");
+  authModal.setAttribute("aria-hidden","false");
+}
+function closeAuth() {
+  authModal.classList.remove("open");
+  authModal.setAttribute("aria-hidden","true");
+}
+document.getElementById("openAuth").addEventListener("click",openAuth);
+document.getElementById("closeAuth").addEventListener("click",closeAuth);
+authModal.addEventListener("click",event => { if(event.target === authModal) closeAuth(); });
+
+function showAuthState(session) {
+  const loggedIn = !!(session && session.user);
+  signOutButton.hidden = !loggedIn;
+  document.getElementById("signInButton").hidden = loggedIn;
+  document.getElementById("signUpButton").hidden = loggedIn;
+  authUsername.hidden = loggedIn;
+  const usernameLabel = document.querySelector('label[for="authUsername"]');
+  if (usernameLabel) usernameLabel.hidden = loggedIn;
+  document.getElementById("openAuth").textContent = loggedIn ? "Mi cuenta / Salir" : "Entrar / Crear cuenta";
+  if (loggedIn) {
+    const savedName = session.user.user_metadata && session.user.user_metadata.username;
+    if (savedName) {
+      username = savedName;
+      localStorage.setItem("fpba1_username",username);
+      updateNames();
+    }
+    authMessage.textContent = "Sesión iniciada: " + session.user.email;
+  } else {
+    authMessage.textContent = "";
+  }
+}
+
+if (supabaseClient && supabaseClient.auth) {
+  supabaseClient.auth.getSession().then(({data}) => showAuthState(data.session));
+  supabaseClient.auth.onAuthStateChange((_event,session) => showAuthState(session));
+
+  document.getElementById("signUpButton").addEventListener("click",async () => {
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+    const name = authUsername.value.trim();
+    authMessage.textContent = "";
+    if (!email || !password || !name) { authMessage.textContent = "Escribe tu correo, contraseña y nombre."; return; }
+    if (password.length < 6) { authMessage.textContent = "La contraseña debe tener al menos 6 caracteres."; return; }
+    const {error} = await supabaseClient.auth.signUp({
+      email,password,options:{data:{username:name.slice(0,24)},emailRedirectTo:window.location.origin + window.location.pathname}
+    });
+    if (error) { authMessage.textContent = "No se pudo crear la cuenta: " + error.message; return; }
+    authMessage.textContent = "¡Registro iniciado! Revisa tu correo y pulsa el enlace de confirmación. Después vuelve aquí para iniciar sesión.";
+  });
+
+  document.getElementById("signInButton").addEventListener("click",async () => {
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+    authMessage.textContent = "";
+    if (!email || !password) { authMessage.textContent = "Escribe tu correo y contraseña."; return; }
+    const {error} = await supabaseClient.auth.signInWithPassword({email,password});
+    if (error) { authMessage.textContent = "No se pudo iniciar sesión: " + error.message; return; }
+    authMessage.textContent = "¡Has iniciado sesión!";
+    closeAuth();
+  });
+
+  signOutButton.addEventListener("click",async () => {
+    const {error} = await supabaseClient.auth.signOut();
+    if (error) { authMessage.textContent = "No se pudo cerrar sesión: " + error.message; return; }
+    username = "Invitado";
+    localStorage.setItem("fpba1_username",username);
+    updateNames();
+    closeAuth();
+  });
+} else {
+  document.getElementById("openAuth").addEventListener("click",() => {
+    authMessage.textContent = "No se pudo conectar con el servicio de cuentas. Recarga la página e inténtalo de nuevo.";
+  });
+}
