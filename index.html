@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <title>FPBA1 — Chat abierto</title>
+  <title>FPBA1 — Chat para usuarios</title>
   <link rel="stylesheet" href="css/styles.css?v=cuentas1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -12,7 +12,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="#"><span class="brand-mark">F</span><span>FPBA1<small>CHAT ABIERTO</small></span></a>
-      <div class="profile-mini"><div class="avatar" id="avatarLetter">U</div><div><strong id="profileName">Invitado</strong><small>Conectado como invitado</small></div></div>
+      <div class="profile-mini"><div class="avatar" id="avatarLetter">U</div><div><strong id="profileName">Usuario</strong><small>Inicia sesión para participar</small></div></div>
       <div class="side-label">SALAS PÚBLICAS</div>
       <nav id="roomList" class="room-list">
         <button class="room active" data-room="General"><span>💬</span> General <i></i></button>
@@ -26,11 +26,11 @@
       <div class="sidebar-bottom"><span class="online-dot"></span> Chat comunitario <span class="version">v1</span></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div><div class="eyebrow">ESTÁS EN</div><h1 id="roomTitle"># General</h1></div><div class="top-actions"><button class="auth-open-btn" id="openAuth" type="button">Entrar / Crear cuenta</button><button class="icon-btn" id="themeToggle" title="Cambiar tema">☾</button><button class="user-pill" id="changeName"><span class="avatar tiny">U</span><span id="topName">Invitado</span>⌄</button></div></header>
+      <header class="topbar"><div><div class="eyebrow">ESTÁS EN</div><h1 id="roomTitle"># General</h1></div><div class="top-actions"><button class="auth-open-btn" id="openAuth" type="button">Entrar / Crear cuenta</button><button class="icon-btn" id="themeToggle" title="Cambiar tema">☾</button><button class="user-pill" id="changeName"><span class="avatar tiny">U</span><span id="topName">Usuario</span>⌄</button></div></header>
       <section class="welcome" id="welcome"><div class="welcome-icon">✦</div><div><strong>¡Bienvenido a FPBA1!</strong><p>Un lugar para hablar, compartir y conocer gente. Respeta a los demás y disfruta.</p></div></section>
       <section class="messages" id="messages"><div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Envía el primer mensaje de esta sala.</p></div></section>
       <form class="composer" id="messageForm"><button type="button" class="attach" title="Próximamente" aria-label="Adjuntar">＋</button><input id="messageInput" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje en #General..." required><button class="send-btn" type="submit">Enviar <span>➤</span></button></form>
-      <footer class="footer-note">Sé amable · No compartas información personal · <span id="connectionStatus">Modo de demostración</span></footer>
+      <footer class="footer-note">Sé amable · No compartas información personal · <span id="connectionStatus">Solo usuarios registrados</span></footer>
     </main>
     <aside class="rightbar"><div class="right-heading">EN FPBA1</div><div class="feature-card"><div class="feature-icon">🤖</div><strong>DJONI</strong><p>Tu asistente de comunidad. La integración con IA estará disponible próximamente.</p><span class="coming">PRÓXIMAMENTE</span></div><div class="rules"><strong>Normas de la comunidad</strong><p>① Respeto ante todo.</p><p>② Nada de spam ni acoso.</p><p>③ Cuida tu privacidad.</p><p>④ Usa cada sala para su tema.</p></div><div class="right-bottom">Hecho para conversar <span>♥</span></div></aside>
   </div>
@@ -51,7 +51,7 @@
       <button class="auth-primary" id="signInButton" type="button">Iniciar sesión</button>
       <button class="auth-secondary" id="signUpButton" type="button">Crear cuenta</button>
       <button class="auth-secondary auth-logout" id="signOutButton" type="button" hidden>Cerrar sesión</button>
-      <small>Si creas una cuenta, revisa tu correo para confirmar el registro.</small>
+      <small>Crea tu cuenta o inicia sesión para participar en FPBA1.</small>
     </section>
   </div>
 
@@ -77,6 +77,6 @@
       <p class="profile-note">Por ahora, tu perfil se guarda en este navegador y dispositivo.</p>
     </section>
   </div>
-  <script src="js/app.js?v=perfil2"></script>
+  <script src="js/app.js?v=cuentas-solo"></script>
 </body>
 </html>
