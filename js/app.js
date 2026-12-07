@@ -34,7 +34,7 @@ function addMessage(message) {
   item.className = "message";
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
-  const ownMessage = message.user_id && supabaseClient?._currentSession?.user?.id === message.user_id;
+  const ownMessage = message.username === username;
   const authorProfile = message.authorProfile || null;
   if (ownMessage && profilePhoto) {
     const img = document.createElement("img"); img.src = profilePhoto; avatar.appendChild(img);
@@ -217,6 +217,7 @@ async function loadCloudProfile(user) {
     localStorage.setItem("fpba1_status",profileStatus);
     localStorage.setItem("fpba1_profile_done","1");
     updateNames();
+    await loadMessages();
   } else {
     const savedName = (user.user_metadata && user.user_metadata.username) || username;
     const initialName = (savedName && savedName !== "Invitado" ? savedName : "Usuario").slice(0,24);
@@ -228,6 +229,7 @@ async function loadCloudProfile(user) {
       username = initialName;
       localStorage.setItem("fpba1_username",username);
       updateNames();
+      await loadMessages();
     }
   }
 }
