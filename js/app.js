@@ -6,6 +6,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_uBqrfqqXPjRatfjoVhyp3A_lPBzjrRH";
 
 let currentRoom = "General";
 let username = localStorage.getItem("fpba1_username") || "Invitado";
+let profileAvatar = localStorage.getItem("fpba1_avatar") || "🙂";
+let profilePhoto = localStorage.getItem("fpba1_photo") || "";
+let profileStatus = localStorage.getItem("fpba1_status") || "";
 let supabaseClient = null;
 let channel = null;
 
@@ -16,8 +19,10 @@ const statusEl = document.getElementById("connectionStatus");
 function updateNames() {
   document.getElementById("profileName").textContent = username;
   document.getElementById("topName").textContent = username;
-  document.getElementById("avatarLetter").textContent = username.charAt(0).toUpperCase();
-  document.querySelector(".avatar.tiny").textContent = username.charAt(0).toUpperCase();
+  const avatarLetter = document.getElementById("avatarLetter");
+  const tinyAvatar = document.querySelector(".avatar.tiny");
+  [avatarLetter,tinyAvatar].forEach(el => { el.innerHTML = ""; if (profilePhoto) { const img=document.createElement("img"); img.src=profilePhoto; el.appendChild(img); } else { el.textContent=profileAvatar || username.charAt(0).toUpperCase(); } });
+  document.querySelector(".profile-mini small").textContent = profileStatus || "Conectado como invitado";
 }
 function showEmpty() {
   messagesEl.innerHTML = '<div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Envía el primer mensaje de esta sala.</p></div>';
@@ -29,7 +34,8 @@ function addMessage(message) {
   item.className = "message";
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
-  avatar.textContent = (message.username || "?").charAt(0).toUpperCase();
+  avatar.textContent = message.username === username ? (profilePhoto ? "" : profileAvatar) : (message.username || "?").charAt(0).toUpperCase();
+  if (message.username === username && profilePhoto) { const img=document.createElement("img"); img.src=profilePhoto; avatar.appendChild(img); }
   const body = document.createElement("div");
   const meta = document.createElement("div");
   meta.className = "message-meta";
@@ -81,13 +87,57 @@ document.getElementById("messageForm").addEventListener("submit", async event =>
   if (error) { alert("Error de Supabase: " + error.message); console.error("Error al enviar mensaje:",error); return; }
   input.value = "";
 });
-document.getElementById("changeName").addEventListener("click",() => {
-  const next = prompt("¿Qué nombre quieres usar?",username);
-  if (next && next.trim()) { username = next.trim().slice(0,24); localStorage.setItem("fpba1_username",username); updateNames(); }
+const profileModal = document.getElementById("profileModal");
+const profileNameInput = document.getElementById("profileNameInput");
+const profileStatusInput = document.getElementById("profileStatusInput");
+const profilePreview = document.getElementById("profilePreview");
+let chosenAvatar = profileAvatar;
+function renderProfilePreview() {
+  profilePreview.innerHTML = "";
+  if (profilePhoto) { const img=document.createElement("img"); img.src=profilePhoto; profilePreview.appendChild(img); }
+  else profilePreview.textContent = chosenAvatar || "?";
+}
+function openProfile() {
+  profileNameInput.value = username === "Invitado" ? "" : username;
+  profileStatusInput.value = profileStatus;
+  chosenAvatar = profileAvatar;
+  document.querySelectorAll("#avatarChoices button").forEach(b => b.classList.toggle("selected",b.textContent === chosenAvatar));
+  renderProfilePreview();
+  profileModal.classList.add("open"); profileModal.setAttribute("aria-hidden","false");
+}
+function closeProfile() { profileModal.classList.remove("open"); profileModal.setAttribute("aria-hidden","true"); }
+document.getElementById("changeName").addEventListener("click",openProfile);
+document.querySelector(".profile-mini").addEventListener("click",openProfile);
+document.getElementById("closeProfile").addEventListener("click",closeProfile);
+profileModal.addEventListener("click",e => { if(e.target === profileModal) closeProfile(); });
+document.getElementById("avatarChoices").addEventListener("click",e => {
+  const b=e.target.closest("button"); if(!b) return;
+  chosenAvatar=b.textContent; profilePhoto="";
+  document.getElementById("photoInput").value="";
+  document.querySelectorAll("#avatarChoices button").forEach(x=>x.classList.toggle("selected",x===b));
+  renderProfilePreview();
+});
+document.getElementById("photoInput").addEventListener("change",e => {
+  const file=e.target.files && e.target.files[0]; if(!file) return;
+  if(file.size > 1200000) { alert("Elige una foto de menos de 1,2 MB."); e.target.value=""; return; }
+  const reader=new FileReader(); reader.onload=()=>{ profilePhoto=reader.result; renderProfilePreview(); }; reader.readAsDataURL(file);
+});
+document.getElementById("saveProfile").addEventListener("click",() => {
+  const next=profileNameInput.value.trim();
+  if(!next) { alert("Escribe tu nombre para continuar."); profileNameInput.focus(); return; }
+  username=next.slice(0,24); profileAvatar=chosenAvatar || "🙂"; profileStatus=profileStatusInput.value.trim().slice(0,60);
+  localStorage.setItem("fpba1_username",username); localStorage.setItem("fpba1_avatar",profileAvatar);
+  localStorage.setItem("fpba1_photo",profilePhoto); localStorage.setItem("fpba1_status",profileStatus);
+  localStorage.setItem("fpba1_profile_done","1"); updateNames(); closeProfile();
+});
+document.getElementById("randomProfile").addEventListener("click",() => {
+  const names=["Luna","Alex","Dani","Lucía","Leo","Noa","Sam","Mía"];
+  profileNameInput.value=names[Math.floor(Math.random()*names.length)];
 });
 document.getElementById("themeToggle").addEventListener("click",() => document.body.classList.toggle("light"));
 document.getElementById("privateRoom").addEventListener("click",() => alert("Las salas privadas con código estarán disponibles en una próxima versión."));
 updateNames();
+if (!localStorage.getItem("fpba1_profile_done")) openProfile();
 if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20) {
   supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   statusEl.textContent = "Conectando…";
