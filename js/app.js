@@ -198,6 +198,12 @@ function subscribeRoom() {
       if (state === "CHANNEL_ERROR" || state === "TIMED_OUT") setStatus("Conexión en tiempo real interrumpida");
     });
 }
+function showDjoniWelcome() {
+  displayedMessageIds.clear();
+  messagesEl.replaceChildren();
+  addMessage({username:"DJONI", content:"¡Hola! Soy DJONI, tu asistente de inteligencia artificial. ¿En qué puedo ayudarte?"});
+  setStatus("Asistente de IA listo");
+}
 async function enterRoom(room) {
   if (!currentUser) {
     openAuth("Inicia sesión o crea una cuenta para entrar al chat.");
@@ -214,10 +220,7 @@ async function enterRoom(room) {
     currentChannel = null;
   }
   if (room === "DJONI AI") {
-    displayedMessageIds.clear();
-    messagesEl.innerHTML = "";
-    addMessage({username:"DJONI", content:"¡Hola! Soy DJONI, tu asistente de inteligencia artificial. ¿En qué puedo ayudarte?"});
-    setStatus("Asistente de IA listo");
+    showDjoniWelcome();
     return;
   }
   await loadMessages();
@@ -269,8 +272,12 @@ async function handleSession(session) {
   }
   if (previousId !== currentUser.id) {
     await loadCloudProfile(currentUser);
-    await loadMessages();
-    subscribeRoom();
+    if (currentRoom === "DJONI AI") {
+      showDjoniWelcome();
+    } else {
+      await loadMessages();
+      subscribeRoom();
+    }
   }
   authMessage.textContent = "Sesión iniciada: " + currentUser.email;
 }
@@ -311,23 +318,25 @@ async function sendMessage(event) {
     }
     return;
   }
-  const {error} = await supabaseClient.from("messages").insert({
-    room:currentRoom,
-    username:currentProfile?.username || currentUser.user_metadata?.username || "Usuario",
-    content,
-    user_id:currentUser.id
-  });
-  submitButton.disabled = false;
-  messageInput.disabled = false;
-  if (error) {
+  try {
+    const {error} = await supabaseClient.from("messages").insert({
+      room:currentRoom,
+      username:currentProfile?.username || currentUser.user_metadata?.username || "Usuario",
+      content,
+      user_id:currentUser.id
+    });
+    if (error) throw error;
+    messageInput.value = "";
+    messageInput.focus();
+    setStatus("Mensaje enviado · #" + currentRoom);
+  } catch (error) {
     console.error("sendMessage:", error);
-    authMessage.textContent = "";
     setStatus("No se pudo enviar el mensaje");
     alert("No se pudo enviar el mensaje. Comprueba tu conexión e inténtalo de nuevo.");
-    return;
+  } finally {
+    submitButton.disabled = false;
+    messageInput.disabled = false;
   }
-  messageInput.value = "";
-  messageInput.focus();
 }
 
 function renderProfilePreview() {
@@ -389,8 +398,10 @@ async function saveProfile() {
   localStorage.setItem("fpba1_photo", profilePhoto);
   updateNames();
   closeProfile();
-  await loadMessages();
-  subscribeRoom();
+  if (currentRoom !== "DJONI AI") {
+    await loadMessages();
+    subscribeRoom();
+  }
 }
 
 // Navegación de salas
