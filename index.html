@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="sB-9vVBqmMP5eA1ji5mniyo3lWeDcWk2F2DYtkWTOT8">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="Descubre clasIA, una comunidad online donde puedes conversar, compartir mensajes y hablar con DJONI AI.">
-  <meta property="og:title" content="clasIA – Chat online y comunidad con DJONI AI">
+  <meta name="description" content="Descubre clas IA, una comunidad online donde puedes conversar, compartir mensajes y hablar con DJONI AI.">
+  <meta property="og:title" content="clas IA – Chat online y comunidad con DJONI AI">
   <meta property="og:description" content="Una comunidad online para conversar, compartir mensajes y hablar con DJONI AI.">
   <meta property="og:type" content="website">
-  <title>clasIA – Chat online y comunidad con DJONI AI</title>
+  <title>clas IA – Chat online y comunidad con DJONI AI</title>
   <link rel="stylesheet" href="css/styles.css?v=redisenio1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">F</span><span>clasIA<small>CHAT DE COMUNIDAD</small></span></a>
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>clas IA<small>CHAT DE COMUNIDAD</small></span></a>
       <div class="profile-mini"><div class="avatar" id="avatarLetter">U</div><div><strong id="profileName">Usuario</strong><small>Inicia sesión para participar</small></div></div>
       <div class="side-label">SALAS PÚBLICAS</div>
       <nav id="roomList" class="room-list">
@@ -33,7 +33,7 @@
     </aside>
     <main class="main">
       <header class="topbar"><div><div class="eyebrow">ESTÁS EN</div><h1 id="roomTitle"># General</h1></div><div class="top-actions"><button class="auth-open-btn" id="openAuth" type="button">Entrar / Crear cuenta</button><button class="icon-btn" id="themeToggle" title="Cambiar tema">☾</button><button class="user-pill" id="changeName"><span class="avatar tiny">U</span><span id="topName">Usuario</span>⌄</button></div></header>
-      <section class="welcome" id="welcome"><div class="welcome-icon">✦</div><div><strong>¡Bienvenido a clasIA!</strong><p>Un lugar para hablar, compartir y conocer gente. Respeta a los demás y disfruta.</p></div></section>
+      <section class="welcome" id="welcome"><div class="welcome-icon">✦</div><div><strong>¡Bienvenido a clas IA!</strong><p>Un lugar para hablar, compartir y conocer gente. Respeta a los demás y disfruta.</p></div></section>
       <section class="messages" id="messages"><div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Envía el primer mensaje de esta sala.</p></div></section>
       <form class="composer" id="messageForm"><button type="button" class="attach" title="Próximamente" aria-label="Adjuntar">＋</button><input id="messageInput" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje en #General..." required><button class="send-btn" type="submit">Enviar <span>➤</span></button></form>
       <footer class="footer-note">Sé amable · No compartas información personal · <span id="connectionStatus">Solo usuarios registrados</span></footer>
@@ -45,19 +45,19 @@
   <div class="auth-overlay" id="authModal" aria-hidden="true">
     <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
       <button class="auth-close" id="closeAuth" type="button" aria-label="Cerrar">×</button>
-      <h2 id="authTitle">Tu cuenta clasIA</h2>
+      <h2 id="authTitle">Tu cuenta clas IA</h2>
       <p>Entra con tu cuenta o crea una nueva con tu correo electrónico.</p>
       <label for="authEmail">CORREO ELECTRÓNICO</label>
       <input id="authEmail" type="email" autocomplete="email" placeholder="tu@email.com">
       <label for="authPassword">CONTRASEÑA</label>
       <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
-      <label for="authUsername">NOMBRE EN clasIA <span>(para crear cuenta)</span></label>
+      <label for="authUsername">NOMBRE EN clas IA <span>(para crear cuenta)</span></label>
       <input id="authUsername" type="text" maxlength="24" autocomplete="nickname" placeholder="Tu nombre">
       <div class="auth-error" id="authMessage" role="status"></div>
       <button class="auth-primary" id="signInButton" type="button">Iniciar sesión</button>
       <button class="auth-secondary" id="signUpButton" type="button">Crear cuenta</button>
       <button class="auth-secondary auth-logout" id="signOutButton" type="button" hidden>Cerrar sesión</button>
-      <small>Crea tu cuenta o inicia sesión para participar en clasIA.</small>
+      <small>Crea tu cuenta o inicia sesión para participar en clas IA.</small>
     </section>
   </div>
 
