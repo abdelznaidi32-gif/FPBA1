@@ -207,8 +207,19 @@ async function enterRoom(room) {
   document.querySelectorAll(".room[data-room]").forEach((button) => {
     button.classList.toggle("active", button.dataset.room === room);
   });
-  $("#roomTitle").textContent = "# " + room;
-  messageInput.placeholder = "Escribe un mensaje en #" + room + "...";
+  $("#roomTitle").textContent = room === "DJONI AI" ? "🤖 DJONI AI" : "# " + room;
+  messageInput.placeholder = room === "DJONI AI" ? "Escribe tu pregunta a DJONI..." : "Escribe un mensaje en #" + room + "...";
+  if (currentChannel) {
+    supabaseClient.removeChannel(currentChannel);
+    currentChannel = null;
+  }
+  if (room === "DJONI AI") {
+    displayedMessageIds.clear();
+    messagesEl.innerHTML = "";
+    addMessage({username:"DJONI", content:"¡Hola! Soy DJONI, tu asistente de inteligencia artificial. ¿En qué puedo ayudarte?"});
+    setStatus("Asistente de IA listo");
+    return;
+  }
   await loadMessages();
   subscribeRoom();
 }
@@ -274,6 +285,32 @@ async function sendMessage(event) {
   }
   const submitButton = $(".composer .send-btn");
   submitButton.disabled = true;
+  messageInput.disabled = true;
+  if (currentRoom === "DJONI AI") {
+    addMessage({username:currentProfile?.username || currentUser.user_metadata?.username || "Tú", content});
+    messageInput.value = "";
+    setStatus("DJONI está pensando…");
+    try {
+      const response = await fetch(SUPABASE_URL + "/functions/v1/djoni-chat", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY},
+        body:JSON.stringify({message:content})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "No se pudo contactar con DJONI.");
+      addMessage({username:"DJONI", content:data.answer || "No he recibido una respuesta."});
+      setStatus("Asistente de IA listo");
+    } catch (error) {
+      console.error("DJONI:", error);
+      addMessage({username:"DJONI", content:"No he podido responder: " + (error.message || "error de conexión")});
+      setStatus("Error al conectar con DJONI");
+    } finally {
+      submitButton.disabled = false;
+      messageInput.disabled = false;
+      messageInput.focus();
+    }
+    return;
+  }
   const {error} = await supabaseClient.from("messages").insert({
     room:currentRoom,
     username:currentProfile?.username || currentUser.user_metadata?.username || "Usuario",
@@ -281,6 +318,7 @@ async function sendMessage(event) {
     user_id:currentUser.id
   });
   submitButton.disabled = false;
+  messageInput.disabled = false;
   if (error) {
     console.error("sendMessage:", error);
     authMessage.textContent = "";
@@ -517,77 +555,3 @@ if (window.supabase?.createClient && SUPABASE_URL.startsWith("https://") && SUPA
   openAuth("No se pudo conectar con el servicio de cuentas. Comprueba tu conexión.");
 }
 
-
-// DJONI AI — conexión segura con la Edge Function de Supabase
-(() => {
-  const openButton = document.querySelector("#openDjoni");
-  const modal = document.querySelector("#djoniModal");
-  const closeButton = document.querySelector("#closeDjoni");
-  const form = document.querySelector("#djoniForm");
-  const input = document.querySelector("#djoniInput");
-  const messages = document.querySelector("#djoniMessages");
-  const status = document.querySelector("#djoniStatus");
-  if (!openButton || !modal || !form || !input || !messages || !status) return;
-
-  const addLine = (who, content) => {
-    const line = document.createElement("p");
-    const label = document.createElement("strong");
-    label.textContent = who + ": ";
-    const text = document.createElement("span");
-    text.textContent = content;
-    line.append(label, text);
-    messages.appendChild(line);
-    messages.scrollTop = messages.scrollHeight;
-  };
-
-  openButton.addEventListener("click", () => {
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    input.focus();
-    if (!messages.childElementCount) {
-      addLine("DJONI", "¡Hola! Soy DJONI. ¿En qué puedo ayudarte?");
-    }
-  });
-  closeButton?.addEventListener("click", () => {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-  });
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-  });
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const message = input.value.trim();
-    if (!message) return;
-    addLine("Tú", message);
-    input.value = "";
-    input.disabled = true;
-    form.querySelector("button[type=submit]").disabled = true;
-    status.textContent = "DJONI está pensando…";
-    try {
-      const response = await fetch(SUPABASE_URL + "/functions/v1/djoni-chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY
-        },
-        body: JSON.stringify({ message })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "No se pudo contactar con DJONI.");
-      addLine("DJONI", data.answer || "No he recibido una respuesta.");
-      status.textContent = "";
-    } catch (error) {
-      console.error("DJONI:", error);
-      status.textContent = "Error: " + (error.message || "No se pudo conectar. Inténtalo otra vez.");
-    } finally {
-      input.disabled = false;
-      form.querySelector("button[type=submit]").disabled = false;
-      input.focus();
-    }
-  });
-})();
