@@ -5,7 +5,7 @@ const SUPABASE_URL = "https://tkttgqxfowpzumvbmzyp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uBqrfqqXPjRatfjoVhyp3A_lPBzjrRH";
 
 let currentRoom = "General";
-let username = localStorage.getItem("fpba1_username") || "Invitado";
+let username = localStorage.getItem("fpba1_username") || "Usuario";
 let profileAvatar = localStorage.getItem("fpba1_avatar") || "🙂";
 let profilePhoto = localStorage.getItem("fpba1_photo") || "";
 let profileStatus = localStorage.getItem("fpba1_status") || "";
@@ -22,7 +22,10 @@ function updateNames() {
   const avatarLetter = document.getElementById("avatarLetter");
   const tinyAvatar = document.querySelector(".avatar.tiny");
   [avatarLetter,tinyAvatar].forEach(el => { el.innerHTML = ""; if (profilePhoto) { const img=document.createElement("img"); img.src=profilePhoto; el.appendChild(img); } else { el.textContent=profileAvatar || username.charAt(0).toUpperCase(); } });
-  document.querySelector(".profile-mini small").textContent = profileStatus || "Conectado como invitado";
+  document.querySelector(".profile-mini small").textContent = profileStatus || "Cuenta FPBA1";
+}
+function showLoginNotice() {
+  messagesEl.innerHTML = '<div class="empty-state"><div>🔐</div><strong>Inicia sesión para entrar al chat</strong><p>Crea una cuenta o inicia sesión para leer y enviar mensajes.</p></div>';
 }
 function showEmpty() {
   messagesEl.innerHTML = '<div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Envía el primer mensaje de esta sala.</p></div>';
@@ -62,6 +65,8 @@ function addMessage(message) {
 async function loadMessages() {
   showEmpty();
   if (!supabaseClient) return;
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if (!session) { showLoginNotice(); return; }
   const {data,error} = await supabaseClient.from("messages").select("*").eq("room",currentRoom).order("created_at",{ascending:true}).limit(100);
   if (error) { statusEl.textContent = "No se pudo cargar: " + error.message; console.error("Error al cargar mensajes:",error); return; }
   showEmpty();
@@ -91,6 +96,8 @@ function subscribeRoom() {
 document.getElementById("roomList").addEventListener("click", async event => {
   const button = event.target.closest("[data-room]");
   if (!button) return;
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if (!session) { openAuth(); authMessage.textContent = "Inicia sesión o crea una cuenta para entrar al chat."; return; }
   currentRoom = button.dataset.room;
   document.querySelectorAll(".room[data-room]").forEach(el => el.classList.toggle("active",el === button));
   document.getElementById("roomTitle").textContent = "# " + currentRoom;
@@ -101,6 +108,9 @@ document.getElementById("messageForm").addEventListener("submit", async event =>
   event.preventDefault();
   const content = input.value.trim();
   if (!content) return;
+  if (!supabaseClient) { openAuth(); return; }
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if (!session) { openAuth(); authMessage.textContent = "Inicia sesión o crea una cuenta para enviar mensajes."; return; }
   if (!supabaseClient) {
     addMessage({username,content,created_at:new Date().toISOString()});
     input.value = "";
@@ -122,8 +132,9 @@ function renderProfilePreview() {
   if (profilePhoto) { const img=document.createElement("img"); img.src=profilePhoto; profilePreview.appendChild(img); }
   else profilePreview.textContent = chosenAvatar || "?";
 }
-function openProfile() {
-  profileNameInput.value = username === "Invitado" ? "" : username;
+async function openProfile() {
+  if (supabaseClient) { const {data:{session}} = await supabaseClient.auth.getSession(); if (!session) { openAuth(); return; } }
+  profileNameInput.value = username;
   profileStatusInput.value = profileStatus;
   chosenAvatar = profileAvatar;
   document.querySelectorAll("#avatarChoices button").forEach(b => b.classList.toggle("selected",b.textContent === chosenAvatar));
@@ -175,12 +186,12 @@ updateNames();
 if (!localStorage.getItem("fpba1_profile_done")) openProfile();
 if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20) {
   supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  statusEl.textContent = "Conectando…";
-  loadMessages().then(subscribeRoom);
   statusEl.textContent = "Conectado a Supabase";
 } else {
-  statusEl.textContent = "Modo demostración — falta configurar Supabase";
-  showEmpty();
+  statusEl.textContent = "Servicio de cuentas no disponible";
+  input.disabled = true;
+  document.querySelector(".composer .send-btn").disabled = true;
+  showLoginNotice();
 }
 
 // Cuenta FPBA1: registro e inicio de sesión con Supabase Auth
@@ -243,8 +254,15 @@ function showAuthState(session) {
   const usernameLabel = document.querySelector('label[for="authUsername"]');
   if (usernameLabel) usernameLabel.hidden = loggedIn;
   document.getElementById("openAuth").textContent = loggedIn ? "Mi cuenta / Salir" : "Entrar / Crear cuenta";
+  input.disabled = !loggedIn;
+  document.querySelector(".composer .send-btn").disabled = !loggedIn;
+  document.querySelector(".composer .attach").disabled = !loggedIn;
+  input.placeholder = loggedIn ? "Escribe un mensaje en #" + currentRoom + "..." : "Inicia sesión para escribir...";
+  document.querySelector(".profile-mini small").textContent = loggedIn ? (profileStatus || "Cuenta FPBA1") : "Inicia sesión para participar";
+  if (!loggedIn) { if (channel) supabaseClient.removeChannel(channel); channel = null; showLoginNotice(); }
   if (loggedIn) {
     loadCloudProfile(session.user);
+    loadMessages().then(subscribeRoom);
     authMessage.textContent = "Sesión iniciada: " + session.user.email;
   } else {
     authMessage.textContent = "";
@@ -252,7 +270,7 @@ function showAuthState(session) {
 }
 
 if (supabaseClient && supabaseClient.auth) {
-  supabaseClient.auth.getSession().then(({data}) => showAuthState(data.session));
+  supabaseClient.auth.getSession().then(({data}) => { showAuthState(data.session); if (!data.session) openAuth(); });
   supabaseClient.auth.onAuthStateChange((_event,session) => showAuthState(session));
 
   document.getElementById("signUpButton").addEventListener("click",async () => {
@@ -266,7 +284,7 @@ if (supabaseClient && supabaseClient.auth) {
       email,password,options:{data:{username:name.slice(0,24)},emailRedirectTo:window.location.origin + window.location.pathname}
     });
     if (error) { authMessage.textContent = "No se pudo crear la cuenta: " + error.message; return; }
-    authMessage.textContent = "¡Registro iniciado! Revisa tu correo y pulsa el enlace de confirmación. Después vuelve aquí para iniciar sesión.";
+    authMessage.textContent = "¡Cuenta creada! Ya puedes iniciar sesión.";
   });
 
   document.getElementById("signInButton").addEventListener("click",async () => {
@@ -283,7 +301,7 @@ if (supabaseClient && supabaseClient.auth) {
   signOutButton.addEventListener("click",async () => {
     const {error} = await supabaseClient.auth.signOut();
     if (error) { authMessage.textContent = "No se pudo cerrar sesión: " + error.message; return; }
-    username = "Invitado";
+    username = "Usuario";
     localStorage.setItem("fpba1_username",username);
     updateNames();
     closeAuth();
