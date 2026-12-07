@@ -42,7 +42,7 @@ body{
     var(--bg);
   background-attachment:fixed;
 }
-.app-shell{max-width:1800px;grid-template-columns:260px minmax(320px,1fr) 285px}
+.app-shell{max-width:1800px;grid-template-columns:260px minmax(320px,1fr)}
 .sidebar,.rightbar{background:rgba(12,18,35,.88);backdrop-filter:blur(18px)}
 .sidebar{padding:30px 19px}
 .rightbar{padding:30px 20px}
