@@ -34,8 +34,13 @@ function addMessage(message) {
   item.className = "message";
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
-  avatar.textContent = message.username === username ? (profilePhoto ? "" : profileAvatar) : (message.username || "?").charAt(0).toUpperCase();
-  if (message.username === username && profilePhoto) { const img=document.createElement("img"); img.src=profilePhoto; avatar.appendChild(img); }
+  const ownMessage = message.user_id && supabaseClient?._currentSession?.user?.id === message.user_id;
+  const authorProfile = message.authorProfile || null;
+  if (ownMessage && profilePhoto) {
+    const img = document.createElement("img"); img.src = profilePhoto; avatar.appendChild(img);
+  } else {
+    avatar.textContent = authorProfile?.avatar || (message.username || "?").charAt(0).toUpperCase();
+  }
   const body = document.createElement("div");
   const meta = document.createElement("div");
   meta.className = "message-meta";
@@ -43,6 +48,11 @@ function addMessage(message) {
   const time = document.createElement("time");
   time.textContent = message.created_at ? new Date(message.created_at).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}) : "ahora";
   meta.appendChild(time);
+  if (authorProfile?.status) {
+    const status = document.createElement("small");
+    status.textContent = " · " + authorProfile.status;
+    meta.appendChild(status);
+  }
   const text = document.createElement("div");
   text.className = "message-text";
   text.textContent = message.content || "";
@@ -55,13 +65,27 @@ async function loadMessages() {
   const {data,error} = await supabaseClient.from("messages").select("*").eq("room",currentRoom).order("created_at",{ascending:true}).limit(100);
   if (error) { statusEl.textContent = "No se pudo cargar: " + error.message; console.error("Error al cargar mensajes:",error); return; }
   showEmpty();
-  (data || []).forEach(addMessage);
+  const rows = data || [];
+  const ids = [...new Set(rows.map(m => m.user_id).filter(Boolean))];
+  let profiles = {};
+  if (ids.length) {
+    const {data: profileRows, error: profileError} = await supabaseClient.from("profiles").select("id,username,avatar,status").in("id",ids);
+    if (!profileError) (profileRows || []).forEach(p => profiles[p.id] = p);
+    else console.warn("No se pudieron cargar los perfiles:", profileError.message);
+  }
+  rows.forEach(m => addMessage({...m, authorProfile:profiles[m.user_id] || null}));
 }
 function subscribeRoom() {
   if (!supabaseClient) return;
   if (channel) supabaseClient.removeChannel(channel);
   channel = supabaseClient.channel("room-" + currentRoom)
-    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"room=eq."+currentRoom},payload => addMessage(payload.new))
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"room=eq."+currentRoom},async payload => {
+      const message = payload.new;
+      if (message.user_id) {
+        const {data:profile} = await supabaseClient.from("profiles").select("id,username,avatar,status").eq("id",message.user_id).maybeSingle();
+        addMessage({...message,authorProfile:profile || null});
+      } else addMessage(message);
+    })
     .subscribe();
 }
 document.getElementById("roomList").addEventListener("click", async event => {
