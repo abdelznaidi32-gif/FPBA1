@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdelznaidi32-gif.github.io/FPBA1/sitemap.xml
