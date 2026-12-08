@@ -329,7 +329,6 @@ async function uploadSelectedFile(file) {
   } finally { attachButton.disabled = false; fileInput.value = ""; }
 }
 attachButton.addEventListener("click", () => {
-  if (!currentUser) { openAuth("Inicia sesión para compartir archivos."); return; }
   fileInput.click();
 });
 fileInput.addEventListener("change", () => {
