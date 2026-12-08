@@ -24,7 +24,7 @@
   <meta property="og:description" content="Una comunidad online para conversar, compartir mensajes y hablar con DJONI AI.">
   <meta property="og:type" content="website">
   <title>clas IA – Chat online y comunidad con DJONI AI</title>
-  <link rel="stylesheet" href="css/styles.css?v=seo1">
+  <link rel="stylesheet" href="css/styles.css?v=seo2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -48,7 +48,15 @@
     <main class="main">
       <header class="topbar"><div><div class="eyebrow">ESTÁS EN</div><h1 id="roomTitle"># General</h1></div><div class="top-actions"><button class="auth-open-btn" id="openAuth" type="button">Entrar / Crear cuenta</button><button class="icon-btn" id="themeToggle" title="Cambiar tema">☾</button></div></header>
       <section class="welcome" id="welcome"><div class="welcome-icon">✦</div><div><strong>¡Bienvenido a clas IA!</strong><p>Un lugar para hablar, compartir y conocer gente. Respeta a los demás y disfruta.</p></div></section>
-      <section class="seo-intro" aria-labelledby="seo-title"><h2 id="seo-title">Chat online gratis en español</h2><p><strong>clas IA</strong> es una comunidad online donde puedes conversar en salas públicas, compartir mensajes y conocer a otras personas. También puedes visitar la sala <strong>DJONI AI</strong> para chatear con un asistente de inteligencia artificial.</p><p>Participa en la conversación con respeto y no compartas datos personales.</p></section>
+      <section class="seo-intro" aria-labelledby="seo-title">
+        <h2 id="seo-title">Chat online gratis en español</h2>
+        <p><strong>clas IA</strong> es un chat gratis en español para participar en conversaciones online desde el navegador. Entra en las salas públicas, comparte mensajes y descubre temas como música, juegos y estudios.</p>
+        <p>Si buscas un chat online sencillo, clas IA te ofrece un espacio para conversar y conocer gente. Puedes elegir una sala según tus intereses y participar creando una cuenta gratuita.</p>
+        <h2>Conversa también con DJONI AI</h2>
+        <p>En la sala <strong>DJONI AI</strong> puedes hablar con un asistente de inteligencia artificial, hacer preguntas y explorar ideas. Así tienes en un mismo sitio un chat comunitario y una experiencia de conversación con IA.</p>
+        <h2>Un espacio para conversar con respeto</h2>
+        <p>Utiliza clas IA para chatear online en español, intercambiar opiniones y compartir intereses. Cuida tu privacidad, evita publicar información personal y trata con respeto a las demás personas.</p>
+      </section>
       <section class="messages" id="messages"><div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Envía el primer mensaje de esta sala.</p></div></section>
       <form class="composer" id="messageForm"><button type="button" class="attach" id="attachButton" title="Adjuntar imagen o vídeo" aria-label="Adjuntar imagen o vídeo">＋</button><input id="fileInput" type="file" accept="image/*,video/*" hidden><input id="messageInput" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje en #General..."><button class="send-btn" type="submit">Enviar <span>➤</span></button></form>
       <footer class="footer-note">Sé amable · No compartas información personal · <span id="connectionStatus">Solo usuarios registrados</span></footer>
