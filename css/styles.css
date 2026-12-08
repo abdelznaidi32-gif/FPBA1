@@ -647,3 +647,8 @@ button:active:not(:disabled) { transform: translateY(0) scale(.97); }
 
 /* Botón principal de acceso desde la presentación */
 button.cia-primary-link{border:0;font-family:inherit;cursor:pointer}
+
+
+/* Portada y chat en páginas separadas */
+.landing-only .app-shell { display: none !important; }
+.chat-only .cia-landing { display: none !important; }
