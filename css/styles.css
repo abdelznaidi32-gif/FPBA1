@@ -242,3 +242,90 @@ button:focus-visible,input:focus-visible{outline:2px solid #b2a7ff;outline-offse
 .chat-media{display:block;max-width:min(100%,420px);max-height:360px;border-radius:12px;margin-top:8px;object-fit:contain;background:var(--panel2)}.attach{cursor:pointer}.attach:disabled{opacity:.5;cursor:wait}
 /* Fix: keep the attachment control visible and clickable */
 .composer .attach{display:grid!important;place-items:center;cursor:pointer!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;flex:0 0 39px!important;width:39px!important;height:39px!important}
+
+
+/* clas IA — interfaz pulida y adaptable */
+:root{
+  --bg:#080d19;--panel:#101a2d;--panel2:#1a2740;--line:#263754;
+  --text:#f4f7ff;--muted:#9aa9c5;--accent:#9988ff;--accent2:#50d9c0;
+}
+*{scrollbar-width:thin;scrollbar-color:#354666 transparent}
+body{min-height:100vh;background:radial-gradient(ellipse at 60% -15%,#4c438b40,transparent 42%),radial-gradient(ellipse at 95% 85%,#167d7340,transparent 32%),var(--bg)}
+.app-shell{width:100%;max-width:1800px;min-height:100vh;grid-template-columns:270px minmax(0,1fr);margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;min-height:0;padding:30px 20px 82px;background:rgba(10,17,32,.92);border-right:1px solid #293754;backdrop-filter:blur(20px)}
+.brand{gap:13px;font-size:24px;letter-spacing:-.8px}
+.brand-mark{width:47px;height:47px;border-radius:16px;background:linear-gradient(145deg,#a594ff,#657df4);box-shadow:0 10px 28px #7769e94d}
+.profile-mini{margin:34px 0 30px;padding:14px;border:1px solid #2c3b5c;border-radius:17px;background:linear-gradient(135deg,#192641,#111a2c)}
+.room-list{gap:7px;margin-top:13px}
+.room{min-height:45px;padding:11px 13px;border:1px solid transparent;border-radius:13px;font-size:13px;transition:background .18s,border-color .18s,transform .18s}
+.room:hover{background:#ffffff0b;transform:translateX(2px)}
+.room.active{background:linear-gradient(100deg,#50438b66,#273957);border-color:#7167bd70;box-shadow:inset 3px 0 #ad9fff}
+#roomList [data-room="DJONI AI"]{margin-top:7px;background:#1a2a42;border-color:#344967}
+#roomList [data-room="DJONI AI"].active{background:linear-gradient(100deg,#5945a0,#254b5b)}
+#privateRoom{background:#121d31;border:1px solid #2a3957}
+.sidebar-bottom{bottom:25px}
+.main{width:100%;max-width:1160px;min-width:0;min-height:100vh;margin:0 auto;padding:30px clamp(20px,4vw,60px) 24px}
+.topbar{gap:18px;padding-bottom:23px;border-color:#2a3854}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1px}
+.eyebrow{font-size:10px}
+.top-actions{gap:9px}
+.auth-open-btn{padding:11px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#8c7bf5,#5e78ed);color:white;box-shadow:0 7px 22px #7065df35}
+.icon-btn,.user-pill{border-radius:12px}
+.welcome{gap:15px;margin:24px 0 6px;padding:18px 20px;border:1px solid #554b88;border-radius:17px;background:linear-gradient(110deg,#352d684d,#1c3c4d70)}
+.welcome-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:#aa9cff20}
+.welcome strong{font-size:14px}
+.welcome p{font-size:12px}
+.messages{min-height:280px;padding:25px 8px;overscroll-behavior:contain}
+.empty-state{max-width:370px;margin:75px auto 0;padding:30px 22px;border:1px dashed #354565;border-radius:20px;background:#111a2c99}
+.message{gap:13px;padding:10px 12px;margin:0 -4px 8px;border-radius:14px}
+.message:hover{background:#ffffff08}
+.message-avatar{width:38px;height:38px;flex:none;border:1px solid #ffffff18}
+.message-meta{font-size:13px}
+.message-text{font-size:14px;line-height:1.65;color:#e0e7f6}
+.composer{position:sticky;bottom:10px;z-index:5;gap:10px;padding:10px 11px;border:1px solid #354565;border-radius:17px;background:rgba(17,26,46,.97);box-shadow:0 14px 36px #0005;backdrop-filter:blur(18px)}
+.composer input#messageInput{min-width:0;padding:11px 10px;font-size:14px}
+.attach{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #3a4969;border-radius:12px;background:#202d49;color:#e3ddff;font-size:25px;line-height:1;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.attach:hover:not(:disabled){transform:translateY(-1px);background:#34335f;border-color:#9485f6}
+.attach:disabled{opacity:.55;cursor:wait}
+.send-btn{min-height:40px;padding:11px 17px;border-radius:12px}
+.footer-note{padding:14px 0 0;line-height:1.5}
+.chat-media{display:block;width:auto;max-width:min(100%,520px);max-height:420px;object-fit:contain;border:1px solid #ffffff20;border-radius:14px;margin-top:8px}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid #a99bff;outline-offset:3px}
+.auth-overlay,.profile-overlay{z-index:40}
+.auth-dialog,.profile-dialog{border-radius:22px}
+.light body{background:var(--bg)}
+.light .sidebar{background:#f0f3fb;border-color:#dbe2f0}
+.light .profile-mini{background:#fff;border-color:#dce3f0}
+.light .room.active{background:#e8e4ff;border-color:#d2caff;color:#322b62}
+.light #roomList [data-room="DJONI AI"]{background:#eaf1fa;border-color:#d4dfef}
+.light .welcome{background:#efedff;border-color:#d8d1ff}
+.light .welcome p{color:#626b8a}
+.light .composer{background:rgba(255,255,255,.97);border-color:#d8dfed;box-shadow:0 12px 30px #28365a18}
+.light .attach{background:#edf0fa;border-color:#d9def0;color:#51478c}
+.light .message-text{color:#34415d}
+.light .empty-state{background:#fff;border-color:#d9dfed}
+@media(max-width:800px){
+ .app-shell{grid-template-columns:1fr}
+ .sidebar{position:relative;top:auto;height:auto;min-height:0;padding:14px 16px 12px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{font-size:20px}.brand-mark{width:38px;height:38px;border-radius:13px}
+ .profile-mini,.side-label,.sidebar-bottom,.private-label,#privateRoom{display:none}
+ .room-list{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
+ .room{width:auto;min-height:38px;flex:none;padding:9px 12px;white-space:nowrap}
+ .main{min-height:calc(100vh - 105px);padding:17px 15px 14px}
+ .topbar{padding-bottom:15px}.top-actions{gap:6px}
+ .auth-open-btn{padding:9px 11px;font-size:11px}
+ .user-pill{padding:7px 9px;font-size:11px}
+ .welcome{margin-top:16px;padding:14px}
+ .messages{min-height:250px;padding:18px 2px}
+ .empty-state{margin-top:45px}
+ .composer{bottom:6px;gap:7px;padding:7px}
+ .attach{flex-basis:36px;width:36px;height:36px}
+ .send-btn{padding:10px 12px;font-size:11px}
+}
+@media(max-width:430px){
+ .topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}
+ h1{font-size:22px}.auth-open-btn{font-size:10px}
+ .welcome p{font-size:11px}
+ .footer-note{font-size:9px}
+}
