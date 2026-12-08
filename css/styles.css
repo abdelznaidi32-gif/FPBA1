@@ -240,3 +240,5 @@ button:focus-visible,input:focus-visible{outline:2px solid #b2a7ff;outline-offse
 }
 
 .chat-media{display:block;max-width:min(100%,420px);max-height:360px;border-radius:12px;margin-top:8px;object-fit:contain;background:var(--panel2)}.attach{cursor:pointer}.attach:disabled{opacity:.5;cursor:wait}
+/* Fix: keep the attachment control visible and clickable */
+.composer .attach{display:grid!important;place-items:center;cursor:pointer!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;flex:0 0 39px!important;width:39px!important;height:39px!important}
