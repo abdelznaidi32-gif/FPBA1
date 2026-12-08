@@ -103,6 +103,7 @@ function addMessage(message) {
 
   const item = document.createElement("article");
   item.className = "message";
+  if (message.id != null) item.dataset.messageId = String(message.id);
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
   const authorProfile = message.authorProfile || null;
@@ -151,9 +152,39 @@ function addMessage(message) {
     text.textContent = message.content || "";
   }
   body.append(meta, text);
+  if (isOwnMessage && message.id != null && currentRoom !== "DJONI AI") {
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-message";
+    deleteButton.textContent = "Borrar";
+    deleteButton.title = "Borrar tu mensaje";
+    deleteButton.addEventListener("click", () => deleteMessage(message.id, item, deleteButton));
+    body.appendChild(deleteButton);
+  }
   item.append(avatar, body);
   messagesEl.appendChild(item);
   messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+async function deleteMessage(messageId, item, button) {
+  if (!currentUser || !messageId) return;
+  if (!confirm("¿Quieres borrar este mensaje?")) return;
+  button.disabled = true;
+  try {
+    const {error} = await supabaseClient
+      .from("messages")
+      .delete()
+      .eq("id", messageId)
+      .eq("user_id", currentUser.id);
+    if (error) throw error;
+    item.remove();
+    displayedMessageIds.delete(String(messageId));
+    if (!messagesEl.querySelector(".message")) showEmpty();
+    setStatus("Mensaje borrado");
+  } catch (error) {
+    console.error("deleteMessage:", error);
+    alert("No se pudo borrar el mensaje. Comprueba los permisos de Supabase.");
+    button.disabled = false;
+  }
 }
 async function loadMessages() {
   if (!supabaseClient || !currentUser) {
@@ -210,6 +241,16 @@ function subscribeRoom() {
         authorProfile = data || null;
       }
       addMessage({...row, authorProfile});
+    })
+    .on("postgres_changes", {
+      event:"DELETE", schema:"public", table:"messages"
+    }, (payload) => {
+      const deletedId = String(payload.old?.id ?? "");
+      if (!deletedId) return;
+      const item = messagesEl.querySelector('[data-message-id="' + deletedId + '"]');
+      if (item) item.remove();
+      displayedMessageIds.delete(deletedId);
+      if (!messagesEl.querySelector(".message")) showEmpty();
     })
     .subscribe((state) => {
       if (state === "SUBSCRIBED") setStatus("Conectado · #" + currentRoom);
