@@ -15,6 +15,8 @@ let profileStatus = "";
 const $ = (selector) => document.querySelector(selector);
 const messagesEl = $("#messages");
 const messageInput = $("#messageInput");
+const fileInput = $("#fileInput");
+const attachButton = $("#attachButton");
 const statusEl = $("#connectionStatus");
 const authModal = $("#authModal");
 const authMessage = $("#authMessage");
@@ -131,7 +133,23 @@ function addMessage(message) {
   }
   const text = document.createElement("div");
   text.className = "message-text";
-  text.textContent = message.content || "";
+  const mediaMatch = (message.content || "").match(/^MEDIA:(\\{.*\\})$/s);
+  if (mediaMatch) {
+    try {
+      const media = JSON.parse(mediaMatch[1]);
+      if (media.type === "video") {
+        const video = document.createElement("video");
+        video.src = media.url; video.controls = true; video.preload = "metadata";
+        video.className = "chat-media"; text.appendChild(video);
+      } else {
+        const link = document.createElement("a"); link.href = media.url; link.target = "_blank"; link.rel = "noopener";
+        const img = document.createElement("img"); img.src = media.url; img.alt = "Imagen compartida"; img.className = "chat-media";
+        link.appendChild(img); text.appendChild(link);
+      }
+    } catch { text.textContent = "Archivo adjunto"; }
+  } else {
+    text.textContent = message.content || "";
+  }
   body.append(meta, text);
   item.append(avatar, body);
   messagesEl.appendChild(item);
@@ -281,6 +299,43 @@ async function handleSession(session) {
   }
   authMessage.textContent = "Sesión iniciada: " + currentUser.email;
 }
+
+async function uploadSelectedFile(file) {
+  if (!currentUser) { openAuth("Inicia sesión para compartir archivos."); return; }
+  if (currentRoom === "DJONI AI") { alert("Los archivos todavía no se pueden enviar a DJONI AI. Prueba en una sala pública."); return; }
+  const isImage = file.type.startsWith("image/");
+  const isVideo = file.type.startsWith("video/");
+  if (!isImage && !isVideo) { alert("Selecciona una imagen o un vídeo."); return; }
+  const maxBytes = isVideo ? 50 * 1024 * 1024 : 15 * 1024 * 1024;
+  if (file.size > maxBytes) { alert(isVideo ? "El vídeo no puede superar 50 MB." : "La imagen no puede superar 15 MB."); return; }
+  attachButton.disabled = true; setStatus("Subiendo archivo…");
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = currentUser.id + "/" + crypto.randomUUID() + "-" + safeName;
+    const {error: uploadError} = await supabaseClient.storage.from("chat-media").upload(path, file, {contentType:file.type, upsert:false});
+    if (uploadError) throw uploadError;
+    const {data} = supabaseClient.storage.from("chat-media").getPublicUrl(path);
+    const mediaContent = "MEDIA:" + JSON.stringify({url:data.publicUrl,type:isVideo ? "video" : "image"});
+    const {error} = await supabaseClient.from("messages").insert({
+      room:currentRoom, username:currentProfile?.username || currentUser.user_metadata?.username || "Usuario",
+      content:mediaContent, user_id:currentUser.id
+    });
+    if (error) throw error;
+    setStatus("Archivo enviado · #" + currentRoom);
+  } catch (error) {
+    console.error("uploadSelectedFile:", error);
+    alert("No se pudo subir el archivo. Comprueba que el almacenamiento chat-media esté configurado en Supabase.");
+    setStatus("Error al subir el archivo");
+  } finally { attachButton.disabled = false; fileInput.value = ""; }
+}
+attachButton.addEventListener("click", () => {
+  if (!currentUser) { openAuth("Inicia sesión para compartir archivos."); return; }
+  fileInput.click();
+});
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files?.[0];
+  if (file) uploadSelectedFile(file);
+});
 
 async function sendMessage(event) {
   event.preventDefault();
