@@ -511,3 +511,11 @@ button:active:not(:disabled) { transform: translateY(0) scale(.97); }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Ocultar el perfil duplicado de la zona derecha; conservar el perfil de la barra izquierda */
+.top-actions .user-pill,
+.top-actions .profile-mini,
+.top-actions .avatar.tiny,
+.rightbar .profile-mini,
+.rightbar .user-pill { display:none !important; }
