@@ -77,7 +77,7 @@ h1{font-size:29px;letter-spacing:-.8px}
 .composer{padding:10px 11px;border-radius:18px;background:rgba(18,26,47,.94);border-color:#34415f;box-shadow:0 12px 35px #0003}
 .composer:focus-within{border-color:#897cf0;box-shadow:0 0 0 3px #897cf022,0 12px 35px #0003}
 .composer input{font-size:14px;padding:11px}
-.attach{border-radius:12px;width:39px;height:39px}
+.attach{border-radius:12px;width:39px;height:39px;cursor:pointer}
 .send-btn{padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,#9585ff,#667ef2);box-shadow:0 6px 18px #7164d633;transition:.18s}
 .send-btn:disabled,.composer input:disabled{opacity:.48;cursor:not-allowed}
 .composer .send-btn:disabled{transform:none;filter:none}
