@@ -478,7 +478,7 @@ $("#openAuth").addEventListener("click", () => {
   openAuth();
 });
 $("#closeAuth").addEventListener("click", closeAuth);
-authModal.addEventListener("click", (event) => { if (event.target === authModal && currentUser) closeAuth(); });
+authModal.addEventListener("click", (event) => { if (event.target === authModal) closeAuth(); });
 $("#signUpButton").addEventListener("click", async () => {
   const email = authEmail.value.trim();
   const password = authPassword.value;
@@ -608,7 +608,7 @@ if (window.supabase?.createClient && SUPABASE_URL.startsWith("https://") && SUPA
       return;
     }
     handleSession(data.session);
-    if (!data.session) openAuth();
+    if (!data.session) setStatus("Inicia sesión para participar · Puedes explorar las salas.");
   });
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     // No ejecutar consultas dentro del callback de Supabase Auth.
