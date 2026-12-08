@@ -611,3 +611,35 @@ button:active:not(:disabled) { transform: translateY(0) scale(.97); }
 }
 @media(prefers-reduced-motion:reduce){.cia-primary-link{transition:none}}
 
+
+
+/* Organización de la portada clas IA */
+.cia-landing{max-width:1360px;padding-top:20px;padding-bottom:42px}
+.cia-landing-nav{max-width:1160px;padding:8px 0 16px}
+.cia-hero{max-width:1160px;min-height:0;gap:clamp(28px,5vw,68px);padding:48px 0 58px}
+.cia-hero-copy{max-width:560px}
+.cia-hero h1{max-width:560px;font-size:clamp(42px,5.4vw,68px);line-height:1.06}
+.cia-hero-copy>p{max-width:500px;font-size:15px;line-height:1.75}
+.cia-hero-visual{min-height:370px}
+.cia-preview-card{transform:rotate(-1deg)}
+.cia-features{max-width:1160px;gap:18px;margin-top:0;align-items:stretch}
+.cia-feature{min-height:176px;padding:22px 23px}
+.cia-feature h2{line-height:1.35}
+.cia-feature p{max-width:34ch;line-height:1.65}
+@media(max-width:850px){
+ .cia-hero{padding:38px 0 28px;gap:0}
+ .cia-hero-copy{width:100%}
+ .cia-hero-visual{width:100%;min-height:340px}
+ .cia-features{max-width:620px;margin:0 auto}
+ .cia-feature{min-height:0}
+}
+@media(max-width:480px){
+ .cia-landing{padding:10px 15px 24px}
+ .cia-landing-nav{padding-bottom:8px}
+ .cia-hero{padding-top:32px}
+ .cia-hero h1{font-size:clamp(39px,11vw,46px);line-height:1.08;letter-spacing:-2.2px}
+ .cia-hero-actions{gap:9px}
+ .cia-hero-visual{min-height:300px}
+ .cia-features{gap:9px}
+ .cia-feature{padding:14px}
+}
