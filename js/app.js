@@ -548,6 +548,14 @@ $("#signUpButton").addEventListener("click", async () => {
     authMessage.textContent = "Cuenta creada. Ahora inicia sesión con tu correo y contraseña.";
   }
 });
+$("#landingLogin").addEventListener("click", () => {
+  if (currentUser) {
+    $("#chat").scrollIntoView({behavior:"smooth",block:"start"});
+  } else {
+    openAuth();
+  }
+});
+
 $("#signInButton").addEventListener("click", async () => {
   const email = authEmail.value.trim();
   const password = authPassword.value;
@@ -566,6 +574,7 @@ $("#signInButton").addEventListener("click", async () => {
   }
   authMessage.textContent = "¡Has iniciado sesión!";
   closeAuth();
+  $("#chat").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("#signOutButton").addEventListener("click", async () => {
   const button = $("#signOutButton");
