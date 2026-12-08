@@ -643,3 +643,7 @@ button:active:not(:disabled) { transform: translateY(0) scale(.97); }
  .cia-features{gap:9px}
  .cia-feature{padding:14px}
 }
+
+
+/* Botón principal de acceso desde la presentación */
+button.cia-primary-link{border:0;font-family:inherit;cursor:pointer}
