@@ -426,3 +426,88 @@ html, body {
     overflow: visible !important;
   }
 }
+
+
+/* Efectos visuales clas IA */
+@keyframes cia-bg-drift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes cia-float-in {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cia-soft-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(151,133,255,.16), 0 0 18px rgba(104,126,255,.08); }
+  50% { box-shadow: 0 0 0 7px rgba(151,133,255,0), 0 0 30px rgba(104,126,255,.2); }
+}
+@keyframes cia-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+body {
+  background-image: radial-gradient(ellipse at 12% 8%, rgba(91,75,180,.17), transparent 38%),
+                    radial-gradient(ellipse at 88% 82%, rgba(35,137,157,.12), transparent 42%);
+  background-size: 160% 160%;
+  animation: cia-bg-drift 24s ease-in-out infinite;
+}
+.brand-mark { animation: cia-soft-pulse 4s ease-in-out infinite; }
+.welcome {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(73,75,150,.12);
+}
+.welcome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.075) 48%, transparent 72%);
+  background-size: 220% 100%;
+  animation: cia-shimmer 8s linear infinite;
+}
+.welcome-icon { animation: cia-soft-pulse 5s ease-in-out infinite; }
+.message { animation: cia-float-in .32s ease-out both; }
+.room, .icon-btn, .user-pill, .auth-open-btn, .send-btn, .attach {
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.room:hover, .icon-btn:hover, .user-pill:hover, .auth-open-btn:hover, .send-btn:hover, .attach:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 8px 22px rgba(91,104,210,.2);
+}
+.auth-open-btn:hover, .send-btn:hover {
+  box-shadow: 0 8px 26px rgba(122,104,245,.35);
+}
+button:active:not(:disabled) { transform: translateY(0) scale(.97); }
+.composer:focus-within {
+  border-color: #887cf0;
+  box-shadow: 0 0 0 3px rgba(136,124,240,.12), 0 14px 36px #0005;
+}
+.message-avatar { transition: transform .25s ease, box-shadow .25s ease; }
+.message:hover .message-avatar { transform: scale(1.06) rotate(-3deg); box-shadow: 0 0 18px rgba(142,128,255,.22); }
+#roomList [data-room="DJONI AI"] { position: relative; }
+#roomList [data-room="DJONI AI"]::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ee6c1;
+  box-shadow: 0 0 10px #7ee6c1;
+  transform: translateY(-50%);
+}
+.light body {
+  background-image: radial-gradient(ellipse at 12% 8%, rgba(132,111,238,.12), transparent 38%),
+                    radial-gradient(ellipse at 88% 82%, rgba(45,166,174,.09), transparent 42%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
