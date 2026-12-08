@@ -28,7 +28,44 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="app-shell">
+  <section class="cia-landing" aria-labelledby="cia-hero-title">
+    <header class="cia-landing-nav">
+      <a class="cia-landing-brand" href="#inicio"><span class="cia-landing-mark">C</span> clas IA</a>
+      <a class="cia-nav-link" href="#chat">Abrir el chat</a>
+    </header>
+    <div class="cia-hero" id="inicio">
+      <div class="cia-hero-copy">
+        <span class="cia-kicker"><span class="cia-kicker-dot"></span> TU ESPACIO PARA CONVERSAR</span>
+        <h1 id="cia-hero-title">Conecta, conversa<br><span>y comparte.</span></h1>
+        <p>Entra en clas IA, un chat online en español para hablar con otras personas, compartir ideas y disfrutar de conversaciones en comunidad.</p>
+        <div class="cia-hero-actions">
+          <a class="cia-primary-link" href="#chat">Entrar al chat <span>→</span></a>
+          <a class="cia-secondary-link" href="#descubre">Descubre clas IA</a>
+        </div>
+        <div class="cia-hero-note"><span>●</span> Salas de conversación · DJONI AI · Comunidad</div>
+      </div>
+      <div class="cia-hero-visual" aria-label="Vista previa ilustrativa de clas IA">
+        <div class="cia-orbit cia-orbit-one"></div><div class="cia-orbit cia-orbit-two"></div>
+        <div class="cia-preview-card">
+          <div class="cia-preview-top"><span class="cia-preview-logo">C</span><div><strong>clas IA</strong><small>Tu comunidad online</small></div><span class="cia-preview-live">● ONLINE</span></div>
+          <div class="cia-preview-room"># General <span>Conversación</span></div>
+          <div class="cia-preview-message"><span class="cia-preview-avatar avatar-a">A</span><div><strong>Alex</strong><p>¡Hola! ¿Qué tal va el día?</p></div></div>
+          <div class="cia-preview-message"><span class="cia-preview-avatar avatar-b">M</span><div><strong>Mar</strong><p>¡Muy bien! ¿Hablamos de música? 🎵</p></div></div>
+          <div class="cia-preview-ai"><span>✦</span><div><strong>DJONI AI</strong><small>También puedes conversar con inteligencia artificial</small></div></div>
+          <div class="cia-preview-input">Escribe un mensaje… <span>➤</span></div>
+        </div>
+        <div class="cia-float-chip chip-chat">💬 <span>Chat comunitario</span></div>
+        <div class="cia-float-chip chip-ai">🤖 <span>DJONI AI</span></div>
+      </div>
+    </div>
+    <div class="cia-features" id="descubre">
+      <article class="cia-feature"><span class="cia-feature-icon">💬</span><h2>Salas para compartir</h2><p>Participa en conversaciones sobre música, juegos, estudios y mucho más.</p></article>
+      <article class="cia-feature"><span class="cia-feature-icon">🤖</span><h2>Conoce a DJONI AI</h2><p>Haz preguntas y explora ideas hablando con nuestro asistente de inteligencia artificial.</p></article>
+      <article class="cia-feature"><span class="cia-feature-icon">✨</span><h2>Una comunidad online</h2><p>Encuentra un espacio para conversar en español y compartir tus intereses con respeto.</p></article>
+    </div>
+  </section>
+
+  <div class="app-shell" id="chat">
     <aside class="sidebar">
       <a class="brand" href="#"><span class="brand-mark">C</span><span>clas IA<small>CHAT DE COMUNIDAD</small></span></a>
       <div class="profile-mini"><div class="avatar" id="avatarLetter">U</div><div><strong id="profileName">Usuario</strong><small>Inicia sesión para participar</small></div></div>
