@@ -525,3 +525,88 @@ button:active:not(:disabled) { transform: translateY(0) scale(.97); }
 .seo-intro{margin:18px 0 12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .seo-intro h2{margin:0 0 8px;font:700 16px 'Space Grotesk';color:var(--text)}
 .seo-intro p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+
+
+/* Presentación de bienvenida clas IA */
+.cia-landing{
+  width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,5vw,76px) 48px;
+  color:#f5f7ff;
+}
+.cia-landing-nav{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:5px 0 22px}
+.cia-landing-brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-.7px}
+.cia-landing-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a594ff,#657df4);box-shadow:0 8px 26px #7769e94d;font-size:20px}
+.cia-nav-link{padding:10px 16px;border:1px solid #536080;border-radius:12px;color:#e7eaff;text-decoration:none;font-size:13px;font-weight:700}
+.cia-nav-link:hover,.cia-secondary-link:hover{background:#ffffff12}
+.cia-hero{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:36px;max-width:1280px;min-height:490px;margin:0 auto;padding:44px 0 54px}
+.cia-hero-copy{position:relative;z-index:2;max-width:600px}
+.cia-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #5b568b;border-radius:30px;background:#28264b88;color:#c9c1ff;font-size:10px;font-weight:800;letter-spacing:1.3px}
+.cia-kicker-dot{width:7px;height:7px;border-radius:50%;background:#65e4c2;box-shadow:0 0 12px #65e4c2}
+.cia-hero h1{margin:22px 0 16px;font-size:clamp(42px,6.1vw,76px);line-height:1.02;letter-spacing:-3.8px;font-weight:850}
+.cia-hero h1 span{background:linear-gradient(95deg,#b3a5ff,#72dfd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cia-hero-copy>p{max-width:530px;margin:0;color:#aab6d0;font-size:16px;line-height:1.8}
+.cia-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:27px}
+.cia-primary-link,.cia-secondary-link{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;padding:0 19px;border-radius:13px;text-decoration:none;font-size:13px;font-weight:800;transition:transform .2s,filter .2s,background .2s}
+.cia-primary-link{background:linear-gradient(110deg,#9482ff,#657eec);color:white;box-shadow:0 10px 30px #7768ed45}
+.cia-primary-link:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.cia-primary-link span{font-size:20px}
+.cia-secondary-link{border:1px solid #455371;color:#e5e9f8}
+.cia-hero-note{margin-top:22px;color:#8492ae;font-size:11px}
+.cia-hero-note span{color:#66dfbe;margin-right:6px}
+.cia-hero-visual{position:relative;display:grid;place-items:center;min-height:390px;isolation:isolate}
+.cia-hero-visual:before{content:"";position:absolute;z-index:-2;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,#7768d65c 0%,#3b548d25 48%,transparent 72%);filter:blur(8px)}
+.cia-orbit{position:absolute;z-index:-1;border:1px solid #9a8bff25;border-radius:50%;transform:rotate(-18deg)}
+.cia-orbit-one{width:440px;height:245px}.cia-orbit-two{width:500px;height:300px;transform:rotate(25deg)}
+.cia-preview-card{width:min(100%,420px);padding:19px;border:1px solid #56608788;border-radius:23px;background:linear-gradient(145deg,#1c2943f5,#10192cf5);box-shadow:0 30px 90px #0008,0 0 50px #7768d622;transform:rotate(-2deg)}
+.cia-preview-top{display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid #ffffff18}
+.cia-preview-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#a594ff,#657df4);font-weight:900}
+.cia-preview-top strong,.cia-preview-top small{display:block}.cia-preview-top strong{font-size:13px}.cia-preview-top small{margin-top:3px;color:#92a0bc;font-size:10px}
+.cia-preview-live{margin-left:auto;color:#72e4c3;font-size:9px;font-weight:800;letter-spacing:.7px}
+.cia-preview-room{display:flex;justify-content:space-between;margin:16px 0;padding:10px 12px;border-radius:10px;background:#ffffff09;color:#f1f2ff;font-size:12px;font-weight:700}
+.cia-preview-room span{color:#9aa8c3;font-size:10px;font-weight:500}
+.cia-preview-message{display:flex;align-items:flex-start;gap:10px;margin:14px 0}
+.cia-preview-avatar{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:10px;font-size:11px;font-weight:800}
+.avatar-a{background:#455d83}.avatar-b{background:#6b538d}
+.cia-preview-message strong{font-size:11px}.cia-preview-message p{margin:4px 0 0;color:#bdc7dc;font-size:11px}
+.cia-preview-ai{display:flex;align-items:center;gap:10px;margin-top:17px;padding:12px;border:1px solid #7166ba66;border-radius:12px;background:#7564bd20}
+.cia-preview-ai>span{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#9c8bff2a;color:#c8beff}
+.cia-preview-ai strong,.cia-preview-ai small{display:block}.cia-preview-ai strong{font-size:11px}.cia-preview-ai small{margin-top:4px;color:#aeb8d0;font-size:9px}
+.cia-preview-input{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding:12px 13px;border:1px solid #465574;border-radius:11px;color:#8290aa;font-size:10px}
+.cia-preview-input span{color:#b4a7ff;font-size:16px}
+.cia-float-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #59648788;border-radius:13px;background:#18243af2;box-shadow:0 12px 30px #0005;color:#f1f3ff;font-size:11px;font-weight:700}
+.chip-chat{left:-3px;bottom:52px}.chip-ai{right:-2px;top:48px}
+.cia-features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:1280px;margin:5px auto 0}
+.cia-feature{padding:22px;border:1px solid #34415f;border-radius:17px;background:linear-gradient(145deg,#16223a99,#10192b99)}
+.cia-feature-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#8e7cf326;font-size:19px}
+.cia-feature h2{margin:15px 0 7px;color:#f4f6ff;font-size:15px;letter-spacing:-.2px}
+.cia-feature p{margin:0;color:#9eabc5;font-size:12px;line-height:1.7}
+#chat{scroll-margin-top:12px}
+@media(max-width:850px){
+ .cia-landing{padding:16px 18px 34px}
+ .cia-hero{grid-template-columns:1fr;gap:5px;padding:45px 0 28px}
+ .cia-hero-copy{text-align:center;margin:auto}
+ .cia-kicker{margin:auto}
+ .cia-hero-copy>p{margin:auto}
+ .cia-hero-actions{justify-content:center}
+ .cia-hero-note{margin-top:18px}
+ .cia-hero-visual{min-height:360px}
+ .cia-features{grid-template-columns:1fr;gap:10px}
+ .cia-feature{display:grid;grid-template-columns:42px 1fr;column-gap:12px;padding:15px}
+ .cia-feature-icon{grid-row:span 2}
+ .cia-feature h2{align-self:end;margin:0 0 4px}
+}
+@media(max-width:480px){
+ .cia-landing{padding:12px 14px 25px}
+ .cia-landing-brand{font-size:20px}.cia-landing-mark{width:36px;height:36px}
+ .cia-nav-link{padding:9px 12px;font-size:11px}
+ .cia-hero{padding:38px 0 20px}
+ .cia-hero h1{font-size:45px;letter-spacing:-2.5px}
+ .cia-hero-copy>p{font-size:13px;line-height:1.7}
+ .cia-primary-link,.cia-secondary-link{min-height:44px;padding:0 14px;font-size:11px}
+ .cia-hero-visual{min-height:315px}
+ .cia-preview-card{padding:14px;border-radius:18px}
+ .cia-orbit-one{width:320px;height:210px}.cia-orbit-two{width:350px;height:250px}
+ .cia-float-chip{padding:9px 10px;font-size:9px}
+ .chip-chat{left:-2px;bottom:29px}.chip-ai{right:-2px;top:28px}
+ .cia-feature p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.cia-primary-link{transition:none}}
