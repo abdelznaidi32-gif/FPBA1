@@ -347,3 +347,34 @@ button:focus-visible,input:focus-visible{outline:2px solid #a99bff;outline-offse
 }
 .delete-message:hover { background: rgba(239, 68, 68, .12); }
 .delete-message:disabled { opacity: .5; cursor: wait; }
+
+
+/* Desplazamiento natural de toda la zona del chat */
+html, body { height:100%; }
+.app-shell { height:100dvh; min-height:0; overflow:hidden; }
+.main {
+  height:100dvh;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+}
+.messages {
+  flex:0 0 auto;
+  min-height:280px;
+  overflow:visible;
+  overscroll-behavior: auto;
+}
+.composer { position:sticky; bottom:0; }
+@media(max-width:800px) {
+  .app-shell { height:100dvh; min-height:0; overflow:hidden; }
+  .main {
+    height:auto;
+    min-height:0;
+    flex:1 1 auto;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+  }
+  .messages { flex:0 0 auto; min-height:250px; overflow:visible; }
+}
