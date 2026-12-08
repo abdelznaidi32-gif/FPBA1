@@ -27,11 +27,11 @@
   <link rel="stylesheet" href="css/styles.css?v=landing1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="landing-only">
   <section class="cia-landing" aria-labelledby="cia-hero-title">
     <header class="cia-landing-nav">
       <a class="cia-landing-brand" href="#inicio"><span class="cia-landing-mark">C</span> clas IA</a>
-      <a class="cia-nav-link" href="#chat">Abrir el chat</a>
+      <span class="cia-nav-link">Tu comunidad online</span>
     </header>
     <div class="cia-hero" id="inicio">
       <div class="cia-hero-copy">
@@ -65,33 +65,7 @@
     </div>
   </section>
 
-  <div class="app-shell" id="chat">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">C</span><span>clas IA<small>CHAT DE COMUNIDAD</small></span></a>
-      <div class="profile-mini"><div class="avatar" id="avatarLetter">U</div><div><strong id="profileName">Usuario</strong><small>Inicia sesión para participar</small></div></div>
-      <div class="side-label">SALAS PÚBLICAS</div>
-      <nav id="roomList" class="room-list">
-        <button class="room active" data-room="General"><span>💬</span> General <i></i></button>
-        <button class="room" data-room="Música"><span>🎵</span> Música</button>
-        <button class="room" data-room="Juegos"><span>🎮</span> Juegos</button>
-        <button class="room" data-room="Estudios"><span>📚</span> Estudios</button>
-        <button class="room" data-room="Random"><span>✨</span> Random</button>
-        <button class="room" data-room="DJONI AI"><span>🤖</span> DJONI AI</button>
-      </nav>
-      <div class="side-label private-label">TU ESPACIO</div>
-      <button class="room" id="privateRoom" type="button"><span>🔒</span> Entrar sin código</button>
-<div class="sidebar-bottom"><span class="online-dot"></span> Chat comunitario <span class="version">v1</span></div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><div><div class="eyebrow">ESTÁS EN</div><h1 id="roomTitle"># General</h1></div><div class="top-actions"><button class="auth-open-btn" id="openAuth" type="button">Entrar / Crear cuenta</button><button class="icon-btn" id="themeToggle" title="Cambiar tema">☾</button></div></header>
-      <section class="welcome" id="welcome"><div class="welcome-icon">✦</div><div><strong>¡Bienvenido a clas IA!</strong><p>Un lugar para hablar, compartir y conocer gente. Respeta a los demás y disfruta.</p></div></section>
 
-      <section class="messages" id="messages"><div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Envía el primer mensaje de esta sala.</p></div></section>
-      <form class="composer" id="messageForm"><button type="button" class="attach" id="attachButton" title="Adjuntar imagen o vídeo" aria-label="Adjuntar imagen o vídeo">＋</button><input id="fileInput" type="file" accept="image/*,video/*" hidden><input id="messageInput" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje en #General..."><button class="send-btn" type="submit">Enviar <span>➤</span></button></form>
-      <footer class="footer-note">Sé amable · No compartas información personal · <span id="connectionStatus">Solo usuarios registrados</span></footer>
-    </main>
-    
-  </div>
 
 
   <div class="auth-overlay" id="authModal" aria-hidden="true">
@@ -136,6 +110,6 @@
     </section>
   </div>
 
-  <script src="js/app.js?v=delete1"></script>
+  <script src="js/app.js?v=windowchat1"></script>
 </body>
 </html>
