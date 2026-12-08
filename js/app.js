@@ -5,6 +5,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_uBqrfqqXPjRatfjoVhyp3A_lPBzjrRH";
 let supabaseClient = null;
 let currentRoom = "General";
 let currentUser = null;
+let landingChatWindow = null;
 let currentChannel = null;
 let currentProfile = null;
 let displayedMessageIds = new Set();
@@ -548,13 +549,18 @@ $("#signUpButton").addEventListener("click", async () => {
     authMessage.textContent = "Cuenta creada. Ahora inicia sesión con tu correo y contraseña.";
   }
 });
-$("#landingLogin").addEventListener("click", () => {
-  if (currentUser) {
-    $("#chat").scrollIntoView({behavior:"smooth",block:"start"});
-  } else {
-    openAuth();
-  }
-});
+const landingLoginButton = $("#landingLogin");
+if (landingLoginButton) {
+  landingLoginButton.addEventListener("click", () => {
+    landingChatWindow = window.open("about:blank", "_blank");
+    if (currentUser) {
+      if (landingChatWindow) landingChatWindow.location.href = "chat.html";
+      else window.location.href = "chat.html";
+    } else {
+      openAuth();
+    }
+  });
+}
 
 $("#signInButton").addEventListener("click", async () => {
   const email = authEmail.value.trim();
@@ -574,7 +580,13 @@ $("#signInButton").addEventListener("click", async () => {
   }
   authMessage.textContent = "¡Has iniciado sesión!";
   closeAuth();
-  $("#chat").scrollIntoView({behavior:"smooth",block:"start"});
+  if (document.body.classList.contains("landing-only")) {
+    if (landingChatWindow && !landingChatWindow.closed) {
+      landingChatWindow.location.href = "chat.html";
+    } else {
+      window.location.href = "chat.html";
+    }
+  }
 });
 $("#signOutButton").addEventListener("click", async () => {
   const button = $("#signOutButton");
