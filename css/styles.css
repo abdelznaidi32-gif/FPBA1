@@ -329,3 +329,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #a99bff;outline-offse
  .welcome p{font-size:11px}
  .footer-note{font-size:9px}
 }
+
+
+/* Acciones de mensajes */
+.delete-message {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgba(239, 68, 68, .35);
+  border-radius: 7px;
+  background: transparent;
+  color: #f87171;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.delete-message:hover { background: rgba(239, 68, 68, .12); }
+.delete-message:disabled { opacity: .5; cursor: wait; }
