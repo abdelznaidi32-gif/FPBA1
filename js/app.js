@@ -40,7 +40,6 @@ function showEmpty() {
 function updateNames() {
   const name = currentProfile?.username || currentUser?.user_metadata?.username || "Usuario";
   $("#profileName").textContent = name;
-  $("#topName").textContent = name;
   const avatarValue = currentProfile?.avatar || chosenAvatar || "🙂";
   [$("#avatarLetter"), $(".avatar.tiny")].forEach((el) => {
     if (!el) return;
@@ -69,7 +68,6 @@ function setLoggedInUI(user) {
   $(".composer .send-btn").disabled = !loggedIn;
   $(".composer .attach").disabled = false;
   messageInput.placeholder = loggedIn ? "Escribe un mensaje en #" + currentRoom + "..." : "Inicia sesión para escribir...";
-  $("#changeName").disabled = !loggedIn;
   if (!loggedIn) {
     if (currentChannel) supabaseClient.removeChannel(currentChannel);
     currentChannel = null;
@@ -585,7 +583,6 @@ $("#signOutButton").addEventListener("click", async () => {
 });
 
 // Perfil
-$("#changeName").addEventListener("click", openProfile);
 $(".profile-mini").addEventListener("click", openProfile);
 $("#closeProfile").addEventListener("click", closeProfile);
 profileModal.addEventListener("click", (event) => { if (event.target === profileModal) closeProfile(); });
