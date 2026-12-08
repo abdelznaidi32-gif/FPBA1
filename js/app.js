@@ -67,7 +67,7 @@ function setLoggedInUI(user) {
   if (usernameLabel) usernameLabel.hidden = loggedIn;
   messageInput.disabled = !loggedIn;
   $(".composer .send-btn").disabled = !loggedIn;
-  $(".composer .attach").disabled = true;
+  $(".composer .attach").disabled = false;
   messageInput.placeholder = loggedIn ? "Escribe un mensaje en #" + currentRoom + "..." : "Inicia sesión para escribir...";
   $("#changeName").disabled = !loggedIn;
   if (!loggedIn) {
@@ -133,7 +133,7 @@ function addMessage(message) {
   }
   const text = document.createElement("div");
   text.className = "message-text";
-  const mediaMatch = (message.content || "").match(/^MEDIA:(\\{.*\\})$/s);
+  const mediaMatch = (message.content || "").match(/^MEDIA:(\{.*\})$/s);
   if (mediaMatch) {
     try {
       const media = JSON.parse(mediaMatch[1]);
